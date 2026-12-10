@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="hotel_management_system.basic_snippet_template" name="Basic Snippet">
+        <section class="s_basic_snippet">
+            <div class="container py-4">
+                <div class="row">
+                    <div class="col-12 text-center oe_img_bg" style="background-image: url('hotel_management_system/static/src/img/cover.jpeg');">
+                        <h2 style="text-align: center; font-size: 36px;"><font>Green View Hotel</font></h2>
+                        <p style="color: ##fff;">
+                         Comfort, care, and effortless stays—book your room at Green View Hotel today.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>
+
+
+
+

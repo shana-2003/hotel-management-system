@@ -1,0 +1,21 @@
+<?xml version="1.0"  ?>
+<odoo>
+    <menuitem id="model_hotel_management_menu_root" name="Hotel Management">
+        <menuitem sequence="1" id="model_reception_menu_action" name="Reception">
+            <menuitem sequence="1" id="menu_accommodation_id" action="accommodation_action"/>
+            <menuitem  id="menu_food_order_id" action="food_order_action"/>
+            <menuitem id="model_menu_hotel_guest" action="res_partner_action"/>
+        </menuitem>
+        <menuitem sequence="2" id="model_hotel_management_menu_subroot_two" name="Reporting">
+            <menuitem id="model_reporting_menu_action" action="hotel_reporting_action"/>
+        </menuitem>
+        <menuitem sequence="3" id="model_hotel_management_menu_subroot" name="Configuration">
+            <menuitem id="model_room_menu_action" action="room_model_action"/>
+            <menuitem id="model_room_facilities_menu_action" action="room_facilities_action"/>
+            <menuitem id="model_hotel_facilities_menu_action" action="hotel_facilities_action"/>
+            <menuitem id="model_food_item_menu_action" action="food_item_action"/>
+            <menuitem id="model_food_category_menu_action" action="food_category_action"/>
+        </menuitem>
+            </menuitem>
+
+</odoo>

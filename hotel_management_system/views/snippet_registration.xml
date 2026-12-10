@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="category_highlight_snippet" inherit_id="website.snippets" name="Category Highlight Snippet">
+        <xpath expr="//snippets[@id='snippet_groups']/*[1]" position="before">
+            <t snippet-group="basic_snippet" t-snippet="website.s_snippet_group" string="Basic Snippet Registration"/>
+        </xpath>
+        <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
+            <t t-snippet="hotel_management_system.basic_snippet_template" string="Custom snippet" group="basic_snippet"/>
+        </xpath>
+    </template>
+</odoo>

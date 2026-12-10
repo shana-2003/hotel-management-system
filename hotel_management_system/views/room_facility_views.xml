@@ -1,0 +1,18 @@
+<?xml version="1.0" ?>
+<odoo>
+    <record id="room_facilities_action" model="ir.actions.act_window">
+    <field name="name">Room Facilities</field>
+    <field name="res_model">rooms.facilities</field>
+    <field name="view_mode">list,form,pivot,kanban</field>
+</record>
+    <record id="room_facility_list" model="ir.ui.view">
+    <field name="name">Room_property</field>
+    <field name="model">rooms.facilities</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="facility_name"/>
+                <field name="price"/>
+            </list>
+        </field>
+</record>
+</odoo>

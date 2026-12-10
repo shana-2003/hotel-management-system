@@ -1,0 +1,15 @@
+<odoo>
+   <data>
+       <record id="res_partner_action_view_for_discount" model="ir.ui.view">
+           <field name="name">res.partner.view</field>
+           <field name="model">res.partner</field>
+           <field name="inherit_id" ref="base.view_partner_form"/>
+           <field name="arch" type="xml">
+               <xpath expr="//field[@name='incoterm_location']" position="after">
+                   <field name="is_vip" invisible = "not enable_vip"/>
+                   <field name="vip_discount" invisible = "not is_vip or not enable_vip"/>
+               </xpath>
+           </field>
+       </record>
+   </data>
+</odoo>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+   <data noupdate="1">
+       <record id="demo_facility_data_id1" model="rooms.facilities">
+           <field name ="facility_name">AC</field>
+       </record>
+       <record id="demo_facility_data_id2" model="rooms.facilities">
+           <field name ="facility_name">Swimming Pool</field>
+       </record>
+   </data>
+</odoo>

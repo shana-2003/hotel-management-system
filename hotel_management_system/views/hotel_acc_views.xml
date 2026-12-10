@@ -1,0 +1,126 @@
+<?xml version="1.0" ?>
+<odoo>
+    <record id="accommodation_action" model="ir.actions.act_window">
+        <field name="name">Accommodation</field>
+        <field name="res_model">hotel.accommodation</field>
+        <field name="view_mode">list,form,pivot,kanban</field>
+        <field name="context">{'search_default_Current': True}</field>
+    </record>
+
+    <record id="accommodation_list" model="ir.ui.view">
+        <field name="name">hotel_accommodation</field>
+        <field name="model">hotel.accommodation</field>
+        <field name="arch" type="xml">
+            <list default_order="check_in desc"
+                  decoration-warning="expected_check_out_date == context_today().strftime('%Y-%m-%d')"
+                  decoration-danger="expected_check_out_date &lt; context_today().strftime('%Y-%m-%d') and state=='check-in'">
+                <field name="booking_ref"/>
+                <field name="guest_id"/>
+                <field name="check_in"/>
+                <field name="room_id" options="{'no_create': True}"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="accommodation_form" model="ir.ui.view">
+        <field name="name">hotel_accommodation</field>
+        <field name="model">hotel.accommodation</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="checkin_action" type="object" string="Check-in" invisible="state != 'draft'"
+                            class="btn-primary" data-hotkey="q"/>
+                    <button name="checkout_action" type="object" string="Check-out" invisible="state != 'check-in'"
+                            class="btn-primary" data-hotkey="w"/>
+                    <button name="cancel_action" type="object" string="Cancel" invisible ="state == 'cancel'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,check-in,check-out,cancel"/>
+                </header>
+                <sheet>
+                     <widget name="web_ribbon" title="Paid" bg_color="bg-success" invisible="payment_status == 'not paid'"/>
+                    <div class="oe_stat_box" name="button_box">
+                    <button
+                    name="action_invoice_button"
+                    type="object"
+                    class="oe_stat_button"
+                    icon ="edit_square" invisible="state != 'check-out'">
+                        <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                </button>
+
+                    </div>
+                    <h1>
+                        <field name="booking_ref"/>
+                    </h1>
+                    <group>
+                        <group>
+                            <field name="guest_id" context="{'show_address': 1}"/>
+                            <field name="guest_count"/>
+                            <field name="address_proof"/>
+                               <field name="quantity" invisible="1"/>
+                               <field name="subtotal" invisible="1"/>
+                        </group>
+
+                        <group>
+                            <field name="expected_days_of_stay"
+                                   invisible="state == 'check-out' or state =='cancelled'"/>
+                            <field name="expected_check_out_date"/>
+                            <field name="check_in" />
+                            <field name="check_out" readonly="state in ['check-out','cancelled']"/>
+                            <field name="facility_ids" options="{'no_create': True}" widget="many2many_tags" readonly="state in ['check-in']"/>
+                            <field name="bed_type"/>
+                            <field name="night_rent"/>
+                            <field name="room_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Guest Details">
+                            <group>
+                                <field name="guest_name_ids" string=" " invisible="guest_count &lt;= 0">
+                                    <list editable="bottom">
+                                        <field name="partner_id"/>
+                                        <field name="age"/>
+                                        <field name="gender"/>
+                                    </list>
+                                </field>
+                            </group>
+                        </page>
+                        <page string="Payment" invisible="state == 'draft'" >
+
+                            <group>
+                                <field name="hotel_payment_ids" string=" ">
+                                    <list editable="bottom">
+                                        <field name="description"/>
+                                        <field name="quantity"/>
+                                        <field name="UoM"/>
+                                        <field name="price"/>
+                                        <field name="subtotal" sum="total"/>
+                                    </list>
+                                </field>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+            <record id="hotel_acc_search" model="ir.ui.view">
+        <field name="name">Hotel_acc_search</field>
+        <field name="model">hotel.accommodation</field>
+        <field name="arch" type="xml">
+            <search string="Search">
+
+                 <field name="room_id"/>
+                 <field name="guest_id"/>
+                 <field name="booking_ref"/>
+                 <filter name="Room" context="{'group_by':'room_id'}"/>
+                 <filter name="Bed Type" context="{'group_by':'bed_type'}"/>
+                 <filter name="State" context="{'group_by':'state'}"/>
+                <filter name="Current" domain="[('state', '!=', 'cancel')]" />
+                <filter name="Checked-In" domain="[('convert_checkin', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="Check-Out" domain="[('convert_checkout', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="Check_Out_Date_Tomorrow" domain="[('expected_check_out_date', '=', (context_today()+ relativedelta(days=1)).strftime('%Y-%m-%d'))]"/>
+            </search>
+        </field>
+    </record>
+
+</odoo>

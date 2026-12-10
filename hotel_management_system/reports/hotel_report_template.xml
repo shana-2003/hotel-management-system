@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_hotel_accommodation">
+        <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3>Hotel Accommodation Report</h3>
+                         <p>Date from: <span t-out="docs['date_from']"/></p>
+                         <p>Date to: <span t-out="docs['date_to']"/></p>
+                        <div t-foreach="docs['report'][:1]" t-as="o">
+                            <p t-if="docs['guest_count'] == 1">Guest: <span t-out="o['guest'] "/></p>
+                        </div>
+
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th class="text-end">Guest</th>
+                                    <th class="text-end">Check-in</th>
+                                    <th class="text-end">Check-out</th>
+                                    <th class="text-end">State</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="docs['report']" t-as="line">
+                                    <td class="text-end"><span t-out="line['guest']"/></td>
+                                    <td class="text-end"><span t-out="line['check_in']"/></td>
+                                    <td class="text-end"><span t-out="line['check_out']"/></td>
+                                    <td class="text-end"><span t-out="line['state']"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+    </template>
+</odoo>
+
+
+
+

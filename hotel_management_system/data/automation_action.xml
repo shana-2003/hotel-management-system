@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_create_product_from_food_item" model="ir.actions.server">
+        <field name="name">Create Product to product model</field>
+        <field name="model_id" ref="model_food_item"/>
+        <field name="state">code</field>
+        <field name="code">record.create_product()</field>
+
+    </record>
+    <record id="automated_action_create_product_from_food_item" model="base.automation">
+        <field name="name">Create Product from food item</field>
+        <field name="model_id" ref="model_food_item"/>
+        <field name="trigger">on_create</field>
+        <field name="action_server_ids" eval="[(4, ref('action_create_product_from_food_item'))]"/>
+    </record>
+</odoo>

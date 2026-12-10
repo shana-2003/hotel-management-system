@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+   <data noupdate="1">
+       <record id="demo_category_data_id1" model="food.category">
+           <field name ="category">Starter</field>
+       </record>
+       <record id="demo_category_data_id2" model="food.category">
+           <field name ="category">Meals</field>
+       </record>
+   </data>
+</odoo>
