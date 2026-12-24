@@ -3,6 +3,7 @@ from odoo import http
 from odoo.http import request
 from odoo.http.stream import content_disposition
 from odoo.tools import html_escape
+from odoo import Command
 
 class XLSXReportController(http.Controller):
     @http.route('/xlsx_reports', type='http', auth='user',
@@ -39,28 +40,31 @@ class WebsiteCustomerForm(http.Controller):
     def booking_form(self, **kw):
         """Render the customer creation form"""
         return request.render('hotel_management_system.hotel_booking_form_template')
-    @http.route('/website/customer/create', type='http', auth='public', methods=['POST'], website=True, csrf=True)
+    @http.route('/website/customer/create', type='jsonrpc', auth='public', methods=['POST'], website=True, csrf=True)
     def create_booking(self, **post):
         """Handle form submission and create a new customer"""
         # guest_id = post.get('guest_name')
+        print("rtyui",post)
         check_in = post.get('check_in')
         expected_days_of_stay = post.get('expected_days_of_stay')
         bed_type = post.get('bed_type')
-        facility_id = post.get('facility_id')
-        # room_num = post.get('room_num')
         check_in_string = str(check_in)
-        new=check_in_string.replace('T', ' ')
-        if not check_in:
-            # If name is missing, redirect back to form with an error message
-            return request.render('hotel_management_system.hotel_booking_form_template', {
-                'error': 'check in date is  required!'
-            })
+
+        new = check_in_string.replace('T', ' ')
         request.env['hotel.accommodation'].sudo().create({
             'guest_id': self.env.user.partner_id.id,
             'check_in': new,
             'expected_days_of_stay': expected_days_of_stay or False,
             'bed_type': bed_type or False,
-            'facility_ids': (6, 0, facility_id) or False,
+            'facility_ids': [
+                Command.link(int(facility_type)) for facility_type in post.get('facility_type')
+            ]
         })
+    @http.route('/website/customer/success', type='http', auth='public', website=True)
+    def booking_success(self, **kw):
         return request.render('hotel_management_system.booking_success_template')
+
+
+
+
 

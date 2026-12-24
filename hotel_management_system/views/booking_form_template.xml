@@ -3,66 +3,64 @@
     <data>
         <template id="hotel_booking_form_template" name="Booking Form">
             <t t-call="website.layout">
-                <section class="d-flex align-items-center justify-content-center vh-100"
-                         style="background-color: #f8f9fa;">
-                    <div class="card shadow-lg rounded-4" style="width: 400px;">
-                        <div class="card-body p-5 booking-form">
-                            <h3 class="text-center mb-4">Book Your Room</h3>
-                            <form action="/website/customer/create" method="post"
-                                  class="p-4 bg-white border rounded-4 shadow-sm max-w-md mx-auto">
+                <section class="d-flex align-items-center justify-content-center min-vh-100 bg-light py-5">
+                    <div class="card shadow border-0 rounded-4" style="width: 60%; max-w: 450px;">
+                        <div class="container my-4">
+                            <img src="/hotel_management_system/static/src/img/new_cover.jpeg" width="100%"
+                                 height="300px"
+                                 class="illustration_border"/>
+                        </div>
+                        <div class="card-body p-4 p-md-5">
+                            <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+                            <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
+                                  rel="stylesheet"/>
+                            <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+                            <h3 class="text-center fw-bold mb-4 text-dark">Book Your Room</h3>
+                            <form class="booking-form">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                                 <div class="mb-3">
-                                    <label for="check_in" class="form-label fw-semibold text-secondary small">Check In
+                                    <label for="check_in" class="form-label fw-semibold">Check In
                                     </label>
                                     <input type="datetime-local" name="check_in" id="check_in"
-                                           class="form-control rounded-3 py-2 border-light-subtle shadow-sm-hover"/>
+                                           class="form-control rounded-3 check_in_date" required="required"/>
                                 </div>
                                 <div class="mb-3">
                                     <label for="expected_days_of_stay"
-                                           class="form-label fw-semibold text-secondary small">Expected Days of Stay
+                                           class="form-label fw-semibold ">Expected Days of Stay
                                     </label>
                                     <input type="number" name="expected_days_of_stay" id="expected_days_of_stay"
-                                           class="form-control rounded-3 py-2 border-light-subtle" placeholder="e.g. 3"
-                                           min="1"/>
+                                           class="form-control rounded-3 expected_days_of_stay" placeholder="e.g. 2"
+                                           min="1"
+                                           required="required"/>
                                 </div>
-                                <div class="mb-4">
-                                    <label class="form-label fw-semibold text-secondary small">Room
+                                <div class="mb-3">
+                                    <label for="bed_type" class="form-label fw-semibold">Room
                                         Type
                                     </label>
-                                    <select name="bed_type" id="bed_type"
-                                            class="form-select rounded-3 py-2 border-light-subtle">
+                                    <select name="bed_type" id="bed_type" class="form-select rounded-3 bed_type" required="" >
                                         <option value="single">Single</option>
                                         <option value="double">Double</option>
                                         <option value="dormitory">Dormitory</option>
                                     </select>
                                 </div>
-<!--                                <div class="mb-4">-->
-<!--                                    <label class="form-label fw-semibold text-secondary small">Room-->
-<!--                                        Number-->
-<!--                                    </label>-->
-<!--                                    <select name="room_num" id="room_num"-->
-<!--                                            class="form-select rounded-3 py-2 border-light-subtle">-->
-<!--                                        <option value="101">101</option>-->
-<!--                                        <option value="102">102</option>-->
-<!--                                    </select>-->
 
                                 <div class="mb-4">
-                                    <label class="form-label fw-semibold text-secondary small">Room
-                                        Type
+                                    <label for="facility_id" class="form-label fw-semibold t">Room
+                                        Facilities
                                     </label>
-                                    <select id="facility_id" class="form-select rounded-3 py-2 border-light-subtle"
-                                            name="facility_id"
-                                            multiple="multiple">
+                                    <select id="facility_id" class="form-select rounded-3 facility_type"
+                                            name="facility_ids">
+                                        <option value="">select an option</option>
                                         <t t-foreach="request.env['rooms.facilities'].sudo().search([])" t-as="tag">
                                             <option t-att-value="tag.id" t-out="tag.facility_name">Facilities</option>
                                         </t>
                                     </select>
                                 </div>
 
-<!--                                </div>-->
-                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
                                 <div class="d-grid">
                                     <button type="submit"
-                                            class="btn btn-primary rounded-3 py-2.5 fw-semibold shadow-sm transition-all submit-button-form">
+                                            class="btn btn-primary rounded-3 py-2 fw-semibold shadow-sm transition-all submit_button">
                                         Book Stay
                                     </button>
                                 </div>
@@ -72,7 +70,7 @@
                 </section>
             </t>
         </template>
-        <!-- Success Page -->
+
         <template id="booking_success_template" name="Booking Done">
             <t t-call="website.layout">
                 <section class="d-flex align-items-center justify-content-center vh-100"
@@ -84,7 +82,7 @@
                 </section>
             </t>
         </template>
-        <!-- Website Menu Record -->
+
         <record id="menu_booking_form" model="website.menu">
             <field name="name">Book Rooms</field>
             <field name="url">/website/customer/form</field>

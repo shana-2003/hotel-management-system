@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+   <template id="dynamic_template_highlight" name="Hotel Rooms">
+       <section class="categories_section">
+           <div class="container">
+               <div class="alert alert-info">
+                   <h4>View All Hotel Room
+                   </h4>
+               </div>
+           </div>
+       </section>
+   </template>
+</odoo>
+
+
+
+
+

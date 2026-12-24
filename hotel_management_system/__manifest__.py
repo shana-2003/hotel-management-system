@@ -5,10 +5,10 @@
     'depends':['mail',
                'base',
                'account',
-                'website'
+               'website',
+               'portal',
                ],
     'version':'1.0',
-
     'data': [
         'security/security_data.xml',
         'security/ir.access.csv',
@@ -19,6 +19,7 @@
         'data/food_category_demo.xml',
         'data/mail_template.xml',
         'data/automation_action.xml',
+        'data/food_order_portal.xml',
         'views/hotel_room_views.xml',
         'views/room_facility_views.xml',
         'views/hotel_facility_views.xml',
@@ -28,17 +29,29 @@
         'views/food_order_views.xml',
         'views/basic_snippet_template.xml',
         'views/snippet_registration.xml',
+        'views/hotel_images_views.xml',
         'wizard/hotel_wizard_views.xml',
         'wizard/hotel_report_wizard_views.xml',
         'views/res_partner_views.xml',
         'views/booking_form_template.xml',
+        'views/dynamic_carousel_template.xml',
+        'views/dynamic_snippet_template.xml',
         'reports/hotel_report.xml',
         'reports/hotel_report_template.xml',
         'views/hotel_menu_views.xml',
+        'views/hotel_food_items.xml',
     ],
     'assets': {
         'web.assets_backend': [
             'hotel_management_system/static/src/js/action_manager.js',
+        ],
+        'web.assets_frontend': [
+            'hotel_management_system/static/src/interactions/hotel_booking.js',
+            'hotel_management_system/static/src/interactions/hotel_room.js',
+            'hotel_management_system/static/src/interactions/hotel_images.js',
+            # 'hotel_management_system/static/src/interactions/food_items.js',
+            'hotel_management_system/static/src/xml/hotel_room_content.xml',
+            'hotel_management_system/static/src/xml/hotel_image_content.xml',
         ],
 },
 }

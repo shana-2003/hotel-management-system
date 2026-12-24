@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="hotel_management_system.category_data">
+        <section class="categories_section">
+            <div class="container">
+                <h3 style="text-align: center;" class="section_heading">Your Rooms</h3>
+                <div class="categories_wrapper">
+                    <div class="row row-cols-1 row-cols-md-2 g-4">
+                        <t t-foreach="result.categories" t-as="category" t-key="category.id">
+                            <div class="card">
+                                  <div class="card h-100">
+                                       <t t-if="category.room_image">
+                                        <img t-att-src="'data:image/jpeg;base64,' + category.room_image.content"
+                                             class="card-img-top"
+                                             t-att-alt="category.room_number or 'Room Number'"/>
+                                       </t>
+                                      <t t-else="">
+                                             <img src="/hotel_management_system/static/src/img/new_cover.jpeg"
+                                                  class="card-img-top"
+                                                  alt="Default Category Image"
+                                                  loading="lazy"/>
+                                      </t>
+                                      <div class="card-body text-center">
+                                              <h5 class="card-title">Details</h5>
+                                              <p class="card-text">
+                                                  <p>Bed Type: <t t-esc="category.bed_type"/></p>
+                                                  <p>Room Price: <t t-esc="category.night_rent"/></p>
+                                                  <p> Facilities:
+                                                  <t t-foreach="category.facility_names" t-as="facility"
+                                                     t-key="facility.id">
+                                                    <span t-esc="facility"/>
+                                                      <br/>
+                                                </t>
+                                                  </p>
+                                                  </p>
+                                          </div>
+                                       <div class="card-footer">
+                                          <small class="text-muted">Last updated 3 mins ago</small>
+                                        </div>
+                                  </div>
+                            </div>
+                        </t>
+                </div>
+                </div>
+            </div>
+        </section>
+    </t>
+</templates>

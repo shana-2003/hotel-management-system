@@ -10,6 +10,7 @@ access_food_order,access.food.order.user,food.order,group_hotel_manager,crud,"[(
 access_food_list,access.food.list.user,food.list,group_hotel_manager,crud,"[('company_id', 'in', company_ids)]"
 access_hotel_wizard,access.hotel.wizard.user,hotel.wizard,group_hotel_manager,crud,"[('company_id', 'in', company_ids)]"
 access_hotel_payment,access.hotel.payment.user,hotel.payment,group_hotel_manager,crud,"[('company_id', 'in', company_ids)]"
+access_hotel_images,access.hotel.images.user,hotel.images,group_hotel_manager,crud,"[('company_id', 'in', company_ids)]"
 access_res_partner,access.res.partner.user,res.partner,group_hotel_manager,crud,"[('company_id', 'in', company_ids)]"
 access_hotel_reporting_wizard,access.hotel.reporting.wizard.user,hotel.report.wizard,group_hotel_manager,crud,"[('company_id', 'in', company_ids)]"
 access_hotel_room_receptionist,access.hotel.room.receptionist,hotel.room,group_hotel_receptionist,ru,"[('company_id', 'in', company_ids)]"
@@ -24,3 +25,4 @@ access_food_list_receptionist,access.food.list.receptionist,food.list,group_hote
 access_hotel_wizard_receptionist,access.hotel.wizard.receptionist,hotel.wizard,group_hotel_receptionist,cru,"[('company_id', 'in', company_ids)]"
 access_hotel_payment_receptionist,access.hotel.payment.receptionist,hotel.payment,group_hotel_receptionist,cru,"[('company_id', 'in', company_ids)]"
 access_hotel_reporting_wizard_receptionist,access.hotel.reporting.wizard.receptionist,hotel.report.wizard,group_hotel_receptionist,crud,"[('company_id', 'in', company_ids)]"
+access_hotel_images_receptionist,access.hotel.images.receptionist,hotel.images,group_hotel_receptionist,crud,"[('company_id', 'in', company_ids)]"

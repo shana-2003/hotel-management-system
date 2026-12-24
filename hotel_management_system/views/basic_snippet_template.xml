@@ -4,11 +4,16 @@
         <section class="s_basic_snippet">
             <div class="container py-4">
                 <div class="row">
-                    <div class="col-12 text-center oe_img_bg" style="background-image: url('hotel_management_system/static/src/img/cover.jpeg');">
-                        <h2 style="text-align: center; font-size: 36px;"><font>Green View Hotel</font></h2>
-                        <p style="color: ##fff;">
-                         Comfort, care, and effortless stays—book your room at Green View Hotel today.
-                        </p>
+                    <div class="col-12 text-center oe_img_bg"
+                         style="background-image: url('hotel_management_system/static/src/img/display.jpeg'); height: 80vh; background-size: cover; background-position: center;">
+                        <div class="bg-light">
+                            <h2 style="text-align: center; font-size: 36px; margin-top: 200px; color:#000000;">
+                                <font>Green View Hotel</font>
+                            </h2>
+                            <p style="color: #000000;">
+                                Comfort, care, and effortless stays—book your room at Green View Hotel today.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+   <template id="dynamic_carousel_template" name="Hotel Templates">
+       <section class="hotel_gallery">
+           <div class="container">
+               <div class="alert alert-info">
+                   <h4>View All Gallery Images
+                   </h4>
+               </div>
+           </div>
+       </section>
+   </template>
+</odoo>

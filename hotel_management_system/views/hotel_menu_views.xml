@@ -15,7 +15,7 @@
             <menuitem id="model_hotel_facilities_menu_action" action="hotel_facilities_action"/>
             <menuitem id="model_food_item_menu_action" action="food_item_action"/>
             <menuitem id="model_food_category_menu_action" action="food_category_action"/>
+            <menuitem id="model_hotel_images_menu_action" action="hotel_images_action"/>
         </menuitem>
             </menuitem>
-
 </odoo>

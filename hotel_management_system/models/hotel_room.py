@@ -11,6 +11,7 @@ class Room(models.Model):
     bed_type = fields.Selection([('single','Single'),('double','Double'),('dormitory','Dormitory')],string="Bed Type")
     available_beds = fields.Integer(string="Available Beds")
     currency_id = fields.Many2one('res.currency', string='Currency', default=lambda self: self.env.company.currency_id)
+    room_image = fields.Image(string="Room Image",store=True)
     night_rent = fields.Float(string="Night Rent",currency_field="currency_id")
     facility_ids = fields.Many2many('rooms.facilities', string="Facilities")
     state = fields.Selection([('available', 'Available'), ('not available', 'Not available')], string="State", default ="available")

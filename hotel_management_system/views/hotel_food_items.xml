@@ -1,0 +1,43 @@
+<odoo>
+<template id="hotel_management_system.food_items" name="hotel_food_items">
+     <t t-call="website.layout">
+        <section class="food_items">
+            <div class="container">
+                <h3 class="section_heading" style="margin-top:50px; text-align: center;">Order Your Food</h3>
+                <div class="categories_wrapper">
+                    <div class="row row-cols-1 row-cols-md-4 g-4">
+                        <t t-foreach="food_details" t-as="item" >
+                            <div class="col">
+                                <div class="card" style="margin-bottom:50px;">
+                                    <div class="card h-100">
+                                        <div class="img_wrapper">
+                                            <t t-if="item['food_image']">
+                                                <img t-att-src="'data:image/jpeg;base64,' + item['food_image']['content']"
+                                                     class="card-img-top"
+                                                     alt="Default Category Image"/>
+                                            </t>
+                                               <div class="card-body text-center">
+                                                  <h5 class="card-title"><t t-out="item['name']"/></h5>
+                                                  <p class="card-text">
+                                                      <p>Price: <t t-out="item['price']"/></p>
+                                                      </p>
+                                              </div>
+                                            <div>
+                                                <button class="btn-primary" string="Add to cart" type="button"/>
+                                            </div>
+                                              <div class="card-footer" style="text-align:center ">
+                                              <small class="text-muted"><t t-out="item['description']"/></small>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </t>
+</template>
+</odoo>

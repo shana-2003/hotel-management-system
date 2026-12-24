@@ -10,7 +10,6 @@
                         <div t-foreach="docs['report'][:1]" t-as="o">
                             <p t-if="docs['guest_count'] == 1">Guest: <span t-out="o['guest'] "/></p>
                         </div>
-
                         <table class="table table-sm">
                             <thead>
                                 <tr>

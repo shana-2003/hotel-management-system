@@ -1,1 +1,1 @@
-from . import hotel_room, room_facilities, hotel_facility, food_items, food_category, hotel_accommodation, hotel_guest, food_order, food_list, hotel_payment, res_partner
+from . import hotel_room, room_facilities, hotel_facility, food_items, food_category, hotel_accommodation, hotel_guest, food_order, food_list, hotel_payment, res_partner, hotel_images

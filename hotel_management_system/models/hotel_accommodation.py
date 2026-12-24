@@ -119,7 +119,6 @@ class HotelAccommodation(models.Model):
             return super(HotelAccommodation, self).create(vals_list)
 
 
-
     @api.depends('night_rent', 'quantity')
     def _compute_subtotal(self):
         """The function is used to calculate the subtotal
