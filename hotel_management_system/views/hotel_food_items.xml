@@ -1,43 +1,54 @@
 <odoo>
 <template id="hotel_management_system.food_items" name="hotel_food_items">
      <t t-call="website.layout">
-        <section class="food_items">
-            <div class="container">
-                <h3 class="section_heading" style="margin-top:50px; text-align: center;">Order Your Food</h3>
-                <div class="categories_wrapper">
-                    <div class="row row-cols-1 row-cols-md-4 g-4">
-                        <t t-foreach="food_details" t-as="item" >
-                            <div class="col">
-                                <div class="card" style="margin-bottom:50px;">
-                                    <div class="card h-100">
-                                        <div class="img_wrapper">
-                                            <t t-if="item['food_image']">
-                                                <img t-att-src="'data:image/jpeg;base64,' + item['food_image']['content']"
-                                                     class="card-img-top"
-                                                     alt="Default Category Image"/>
-                                            </t>
-                                               <div class="card-body text-center">
-                                                  <h5 class="card-title"><t t-out="item['name']"/></h5>
+         <div class="d-flex">
+            <section class="food_items">
+                <div class="container">
+                    <h3 class="section_heading" style="margin-top:50px; text-align: center;">Order Your Food</h3>
+                    <div class="categories_wrapper">
+                        <div class="row row-cols-1 row-cols-md-4 g-4">
+                            <t t-foreach="food_details" t-as="item" >
+                                <div class="col">
+                                    <div class="card" style="margin-bottom:50px;">
+                                        <div class="card h-100">
+                                            <div class="img_wrapper">
+                                                <t t-if="item['food_image']">
+                                                    <img t-att-src="'data:image/jpeg;base64,' + item['food_image']['content']"
+                                                         class="card-img-top"
+                                                         alt="Default Category Image"/>
+                                                </t>
+                                               <div class="card-body text-center food-detail">
+                                                  <h5 class="card-title food-name"><t t-out="item['name']"/></h5>
                                                   <p class="card-text">
                                                       <p>Price: <t t-out="item['price']"/></p>
                                                       </p>
-                                              </div>
-                                            <div>
-                                                <button class="btn-primary" string="Add to cart" type="button"/>
+                                                  <button name="add_to_cart" class="btn btn-primary align-items-center add_to_cart" type="button">Add to Cart</button>
+                                               </div>
+                                                  <div class="card-footer" style="text-align:center">
+                                                    <small class="text-muted"><t t-out="item['description']"/></small>
+                                                  </div>
                                             </div>
-                                              <div class="card-footer" style="text-align:center ">
-                                              <small class="text-muted"><t t-out="item['description']"/></small>
-                                            </div>
-
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </t>
+                            </t>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+             <section class="add_to_cart" >
+                <div class="container" style="margin-left:100px; margin-top:100px;">
+                    <div class="card text-center" style="width: 18rem;">
+                      <div class="card-body">
+                        <h5 class="card-title">Cart Items</h5>
+                        <p class="card-text food-orders">
+                        </p>
+                        <a href="#" class="btn btn-primary">Confirm Order</a>
+                      </div>
+                    </div>
+                 </div>
+            </section>
+         </div>
     </t>
 </template>
 </odoo>

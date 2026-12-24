@@ -45,7 +45,6 @@ export class CounterInteraction extends Interaction {
             "t-on-click": () => this.confirmBooking()
         }
     };
-
     async confirmBooking() {
         if (this.check_in != "") {
             console.log("check_in: ", this.check_in)

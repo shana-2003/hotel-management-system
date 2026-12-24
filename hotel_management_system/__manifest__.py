@@ -49,6 +49,7 @@
             'hotel_management_system/static/src/interactions/hotel_booking.js',
             'hotel_management_system/static/src/interactions/hotel_room.js',
             'hotel_management_system/static/src/interactions/hotel_images.js',
+            'hotel_management_system/static/src/interactions/food_order.js',
             # 'hotel_management_system/static/src/interactions/food_items.js',
             'hotel_management_system/static/src/xml/hotel_room_content.xml',
             'hotel_management_system/static/src/xml/hotel_image_content.xml',
