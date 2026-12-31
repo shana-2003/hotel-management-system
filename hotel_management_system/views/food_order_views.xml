@@ -22,9 +22,9 @@
         <field name="arch" type="xml">
             <form>
                    <header>
-                       <button name="confirm_action" type="object" string="Confirm Order"
-                            class="btn-primary" data-hotkey="q" invisible="state == 'confirm'"/>
-              <field name="state" widget="statusbar" statusbar_visible="draft,confirm"/>
+                               <button name="confirm_action" type="object" string="Confirm Order"
+                                    class="btn-primary" data-hotkey="q" invisible="state == 'confirm'"/>
+                      <field name="state" widget="statusbar" statusbar_visible="draft,confirm"/>
                 </header>
                 <sheet>
                     <h1>

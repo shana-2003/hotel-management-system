@@ -1,8 +1,8 @@
 <odoo>
 <template id="hotel_management_system.food_items" name="hotel_food_items">
      <t t-call="website.layout">
-         <div class="d-flex">
-            <section class="food_items">
+         <div class="d-flex food_items">
+            <section >
                 <div class="container">
                     <h3 class="section_heading" style="margin-top:50px; text-align: center;">Order Your Food</h3>
                     <div class="categories_wrapper">
@@ -15,14 +15,21 @@
                                                 <t t-if="item['food_image']">
                                                     <img t-att-src="'data:image/jpeg;base64,' + item['food_image']['content']"
                                                          class="card-img-top"
-                                                         alt="Default Category Image"/>
+                                                         alt="Default Category Image"
+                                                         id = "myImg"
+                                                    />
                                                 </t>
                                                <div class="card-body text-center food-detail">
-                                                  <h5 class="card-title food-name"><t t-out="item['name']"/></h5>
+                                                  <h5 class="card-title"><t t-out="item['name']"/></h5>
                                                   <p class="card-text">
                                                       <p>Price: <t t-out="item['price']"/></p>
                                                       </p>
-                                                  <button name="add_to_cart" class="btn btn-primary align-items-center add_to_cart" type="button">Add to Cart</button>
+                                                  <button name="add_to_cart" class="btn btn-primary align-items-center add_to_cart" type="button"
+                                                    t-att-data-food-id="item['id']"
+                                                    t-att-data-food-image="item['food_image']['content']"
+                                                    t-att-data-food-name="item['name']"
+                                                    t-att-data-food-price="item['price']"
+                                                    >Add to Cart</button>
                                                </div>
                                                   <div class="card-footer" style="text-align:center">
                                                     <small class="text-muted"><t t-out="item['description']"/></small>
@@ -36,14 +43,14 @@
                     </div>
                 </div>
             </section>
-             <section class="add_to_cart" >
+             <section class="add_to_cartt" >
                 <div class="container" style="margin-left:100px; margin-top:100px;">
-                    <div class="card text-center" style="width: 18rem;">
+                    <div class="card text-center" style="width: 25rem;">
                       <div class="card-body">
                         <h5 class="card-title">Cart Items</h5>
-                        <p class="card-text food-orders">
+                        <p class="card-text food-orders" style="margin-right:150px" >
                         </p>
-                        <a href="#" class="btn btn-primary">Confirm Order</a>
+                        <button type="submit" class="btn btn-primary confirm_button">Confirm Order</button>
                       </div>
                     </div>
                  </div>
@@ -51,4 +58,14 @@
          </div>
     </t>
 </template>
+            <template id="foodorder_success_template" name="Food Order Done">
+            <t t-call="website.layout">
+                <section class="d-flex align-items-center justify-content-center vh-100"
+                         style="background-color: #f8f9fa;">
+                    <div class="text-center">
+                        <h3 class="text-success mb-3">Food Ordered Successfully!</h3>
+                    </div>
+                </section>
+            </t>
+        </template>
 </odoo>

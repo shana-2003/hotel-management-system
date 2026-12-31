@@ -5,7 +5,7 @@ class FoodOrder(models.Model):
     _rec_name = "room_id"
 
     food_ref_id = fields.Char(string="Reference Number", default=lambda self: _('New'), readonly=True, copy=False, help="Reference Number of the food order")
-    room_id = fields.Many2one('hotel.accommodation',string="Room",required=True,
+    room_id = fields.Many2one('hotel.accommodation',string="Room",
                               domain="[('state','=','check-in')]", ondelete='cascade')
     hotel_room_id = fields.Many2one('hotel.room',related="room_id.room_id",string="Hotel Room")
     guest_id = fields.Many2one('res.partner',string="Guest")
