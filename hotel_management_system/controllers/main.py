@@ -11,7 +11,6 @@ class XLSXReportController(http.Controller):
     def get_report_xlsx(self, model, options, output_format, report_name,
                         token='ads'):
         """ Return data to python file passed from the javascript"""
-        print("jgda", model, options, output_format, report_name, token)
         session_unique_id = request.session.uid
         report_object = request.env[model].with_user(session_unique_id)
         options = json.loads(options)
@@ -43,7 +42,6 @@ class WebsiteCustomerForm(http.Controller):
     @http.route('/website/customer/create', type='jsonrpc', auth='public', methods=['POST'], website=True, csrf=True)
     def create_booking(self, **post):
         """Handle form submission and create a new customer"""
-        # guest_id = post.get('guest_name')
         print("rtyui",post)
         check_in = post.get('check_in')
         expected_days_of_stay = post.get('expected_days_of_stay')

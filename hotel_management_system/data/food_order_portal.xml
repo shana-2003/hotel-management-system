@@ -3,7 +3,7 @@
     <record id="portal_food_order" model="portal.entry">
         <field name="name">Food Orders</field>
         <field name="description">Order your delicious food</field>
-        <field name="url">/get_food_details</field>
+        <field name="url">/get_food_orders</field>
         <field name="image" type="bytes" file="hotel_management_system/static/src/img/icon.jpeg"/>
 <!--        <field name="placeholder_count">invoice_count</field>-->
         <field name="category">client_category</field>

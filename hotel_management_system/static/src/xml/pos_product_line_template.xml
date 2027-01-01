@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="point_of_sale_product_line" xml:space="preserve">
+    <t t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+             <xpath expr="//span[hasclass('text-wrap')]" position="inside">
+            <small t-if="this.line.product_id.product_owner">
+                <t t-log ="this.line.product_id.product_owner"/>
+                 <t t-out="this.line.product_id.product_owner.name" />
+            </small>
+        </xpath>
+    </t>
+</templates>

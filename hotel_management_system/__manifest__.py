@@ -7,6 +7,8 @@
                'account',
                'website',
                'portal',
+               'product',
+               'point_of_sale'
                ],
     'version':'1.0',
     'data': [
@@ -20,6 +22,7 @@
         'data/mail_template.xml',
         'data/automation_action.xml',
         'data/food_order_portal.xml',
+        'data/pos_report_template.xml',
         'views/hotel_room_views.xml',
         'views/room_facility_views.xml',
         'views/hotel_facility_views.xml',
@@ -38,6 +41,8 @@
         'views/dynamic_snippet_template.xml',
         'reports/hotel_report.xml',
         'reports/hotel_report_template.xml',
+        'views/hotel_food_order.xml',
+        'views/product_template_views.xml',
         'views/hotel_menu_views.xml',
         'views/hotel_food_items.xml',
     ],
@@ -50,9 +55,11 @@
             'hotel_management_system/static/src/interactions/hotel_room.js',
             'hotel_management_system/static/src/interactions/hotel_images.js',
             'hotel_management_system/static/src/interactions/food_order.js',
-            # 'hotel_management_system/static/src/interactions/food_items.js',
             'hotel_management_system/static/src/xml/hotel_room_content.xml',
             'hotel_management_system/static/src/xml/hotel_image_content.xml',
+        ],
+        'point_of_sale._assets_pos': [
+            'hotel_management_system/static/src/xml/pos_product_line_template.xml',
         ],
 },
 }

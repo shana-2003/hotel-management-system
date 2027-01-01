@@ -18,12 +18,8 @@ class WebsiteOrderForm(http.Controller):
            ],
            fields=['booking_ref'],limit=1
         )
-        print(acc_details)
-        for item in acc_details:
-            print(item['id'])
-            acc_id = item['id']
-
-        cart=post.get('cart')
+        acc_id = acc_details[0]['id']
+        cart = post.get('cart')
         request.env['food.order'].sudo().create({
             'room_id':acc_id,
             'guest_id': self.env.user.partner_id.id,
@@ -35,7 +31,6 @@ class WebsiteOrderForm(http.Controller):
                 }) for item in cart
             ],
         })
-
 
 
     @http.route('/website/foodorder/success', type='http', auth='public', website=True)

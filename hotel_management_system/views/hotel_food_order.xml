@@ -1,0 +1,30 @@
+<odoo>
+    <template id="hotel_management_system.portal_my_food_orders" name="My Food Orders">
+      <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
+          <div><button type="button" onclick="location.href='/get_food_details';" class="btn btn-primary" >New</button></div>
+           <t t-call="portal.portal_searchbar" breadcrumbs_searchbar="True" title.translate="Food Orders"/>
+        <t t-if="not food_order">
+            <p class="alert alert-warning">There are currently no invoices and payments for your account.</p>
+        </t>
+        <t t-if="food_order" t-call="portal.portal_table">
+            <thead>
+                <tr class="active o_not_editable">
+                    <th name="food_orders">Food Orders</th>
+                    <th name="order_date">Order Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-foreach="food_order" t-as="data">
+                    <tr>
+                        <td>
+                                <t t-out="data['food_ref_id']" t-if="data['food_ref_id'] != '/'"/>
+
+                        </td>
+                        <td class="o_not_editable"><span t-out="data['order_date']"/></td>
+                    </tr>
+                </t>
+            </tbody>
+        </t>
+      </t>
+    </template>
+</odoo>
